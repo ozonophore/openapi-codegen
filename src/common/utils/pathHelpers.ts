@@ -23,8 +23,9 @@ export function relativeHelper(from: string, to: string): string {
         return './';
     }
 
-    // If result is absolute (starts with '/'), return normalized absolute
-    if (relativePath.startsWith('/')) {
+    // If result is absolute (POSIX '/' or Windows 'C:/'), return normalized absolute.
+    // path.relative returns an absolute path when `from` and `to` are on different Windows drives.
+    if (relativePath.startsWith('/') || /^[A-Za-z]:\//.test(relativePath)) {
         return relativePath;
     }
 

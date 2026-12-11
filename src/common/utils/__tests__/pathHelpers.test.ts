@@ -12,4 +12,11 @@ describe('@unit: path', () => {
         assert.strictEqual(relativeHelper('/test', '/test'), './');
         assert.strictEqual(relativeHelper('/test', '/test/model'), './model');
     });
+
+    test('should keep absolute path when Windows drives differ', { skip: process.platform !== 'win32' }, () => {
+        const cwd = `${process.cwd().slice(0, 2)}\\work`;
+        const otherDrive = cwd.startsWith('C:') ? 'D:' : 'C:';
+
+        assert.strictEqual(relativeHelper(cwd, `${otherDrive}\\tmp\\a.yaml`), `${otherDrive}/tmp/a.yaml`);
+    });
 });
